@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-slate-50 text-slate-900 font-sans antialiased; }
+:where(a, button, input, select, summary, [tabindex]):focus-visible { @apply outline outline-2 outline-offset-2 outline-brand-600; }
+
+/* isolate keeps Leaflet's high z-indexes below the sticky bars */
+.leaflet-container { font-family: inherit; border-radius: 1rem; isolation: isolate; }
+
+.flow-stage { outline: none; }
+.flow-stage:focus-visible rect { stroke: #0891b2; stroke-width: 5; }
+
+/* RoofScene */
+.rain-drop { animation: rain-fall 1.1s linear infinite; }
+.pipe-flow { stroke-dasharray: 8 10; animation: pipe-flow 0.9s linear infinite; }
+.tank-water { transform-box: fill-box; transform-origin: bottom; transition: transform 0.5s ease-out; }
+@keyframes rain-fall { from { transform: translateY(-70px); } to { transform: translateY(290px); } }
+@keyframes pipe-flow { to { stroke-dashoffset: -18; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #fff; }
+  .report { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
